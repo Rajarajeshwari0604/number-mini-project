@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Guess a Number</title>
+</head>
+<body style="background-color:#f6dcb8; text-align:center; font-family:Arial;">
+
+  <h1>GUESS A NUMBER BETWEEN 1 TO 100!</h1>
+
+  <p>Enter your guess:</p>
+  <input type="number" id="guessInput">
+  <br><br>
+  <button onclick="checkGuess()">CHECK</button>
+
+  <p id="result"></p>
+
+  <script>
+    // Generate random number between 1 and 100
+    let randomNumber = Math.floor(Math.random() * 100) + 1;
+
+    function checkGuess() {
+      let userGuess = document.getElementById("guessInput").value;
+
+      if (userGuess == "") {
+        document.getElementById("result").innerHTML = "Please enter a number!";
+      }
+      else if (userGuess < randomNumber) {
+        document.getElementById("result").innerHTML = "Too low! Try again 😄";
+      }
+      else if (userGuess > randomNumber) {
+        document.getElementById("result").innerHTML = "Too high! Try again 😄";
+      }
+      else {
+        document.getElementById("result").innerHTML = "🎉 Congratulations! You guessed it right!";
+      }
+    }
+  </script>
+
+</body>
+</html>
